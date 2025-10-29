@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги | Курылыс Мастер</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Общие стили */
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --primary-dark: #1B5E20;
+            --secondary: #FF9800;
+            --secondary-light: #FFB74D;
+            --secondary-dark: #F57C00;
+            --accent: #2196F3;
+            --dark: #121212;
+            --dark-light: #1E1E1E;
+            --light: #FFFFFF;
+            --light-secondary: #F5F5F5;
+            --text-dark: #212121;
+            --text-light: #757575;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .burger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+        }
+
+        .burger div {
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-dark);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* Hero Section для внутренних страниц */
+        .page-hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding-top: 80px;
+            text-align: center;
+        }
+
+        .page-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .page-hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .page-hero-description {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Breadcrumbs */
+        .breadcrumbs {
+            padding: 20px 0;
+            background-color: var(--light-secondary);
+        }
+
+        .breadcrumbs-container {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumbs a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .breadcrumbs a:hover {
+            color: var(--primary);
+        }
+
+        .breadcrumbs span {
+            margin: 0 10px;
+            color: var(--text-light);
+        }
+
+        .breadcrumbs .current {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Services Detail Section */
+        .services-detail {
+            padding: 80px 0;
+        }
+
+        .service-detail-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 80px;
+            align-items: center;
+        }
+
+        .service-detail-card:nth-child(even) .service-detail-img {
+            order: 2;
+        }
+
+        .service-detail-card:nth-child(even) .service-detail-content {
+            order: 1;
+        }
+
+        .service-detail-img {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .service-detail-img.welding {
+            background: url('../resources/2.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+        .service-detail-img.landscaping {
+            background: url('../resources/1.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+        .service-detail-img.paving {
+            background: url('../resources/3.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+        .service-detail-img.electrical {
+            background: url('../resources/4.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+        .service-detail-img.equipment {
+            background: url('../resources/5.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+        .service-detail-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .service-detail-content p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .service-features {
+            margin: 30px 0;
+        }
+
+        .service-features h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .service-features ul {
+            list-style-type: none;
+        }
+
+        .service-features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .service-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-description {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .footer-col p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--dark-light);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-links a i {
+            margin-right: 10px;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1100px) {
+            .page-hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .service-detail-card {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .service-detail-card:nth-child(even) .service-detail-img,
+            .service-detail-card:nth-child(even) .service-detail-content {
+                order: unset;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            nav ul li {
+                margin: 20px 0;
+            }
+            
+            .burger {
+                display: flex;
+            }
+            
+            .burger.active div:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            
+            .burger.active div:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .burger.active div:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+            
+            .page-hero-title {
+                font-size: 2rem;
+            }
+            
+            .page-hero-description {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .service-detail-img {
+                height: 250px;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .service-detail-content h3 {
+                font-size: 1.5rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-hard-hat"></i>
+                </div>
+                <div class="logo-text">Курылыс <span>Мастер</span></div>
+            </a>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="services.html" class="active">Услуги</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="burger" id="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <div class="page-hero-content">
+                <h1 class="page-hero-title">Наши услуги</h1>
+                <p class="page-hero-description">Полный спектр строительных услуг от проектирования до сдачи объекта под ключ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <div class="container breadcrumbs-container">
+            <a href="index.html">Главная</a>
+            <span>/</span>
+            <span class="current">Услуги</span>
+        </div>
+    </div>
+
+    <!-- Services Detail Section -->
+    <section class="services-detail">
+        <div class="container">
+            <div class="service-detail-card">
+                <div class="service-detail-img welding"></div>
+                <div class="service-detail-content">
+                    <h3>Монтажно-сварочные работы</h3>
+                    <p>Мы предоставляем полный комплекс монтажно-сварочных работ любой сложности. Наша команда специалистов имеет многолетний опыт работы с различными типами металлоконструкций.</p>
+                    
+                    <div class="service-features">
+                        <h4>Что мы предлагаем:</h4>
+                        <ul>
+                            <li>Сварочные работы любой сложности</li>
+                            <li>Монтаж металлоконструкций</li>
+                            <li>Изготовление металлических изделий по чертежам</li>
+                            <li>Ремонт и усиление существующих конструкций</li>
+                            <li>Антикоррозийная обработка</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="contacts.html" class="btn">Заказать услугу</a>
+                </div>
+            </div>
+            
+            <div class="service-detail-card">
+                <div class="service-detail-img landscaping"></div>
+                <div class="service-detail-content">
+                    <h3>Благоустройство территории</h3>
+                    <p>Создаем комфортную и эстетически привлекательную среду вокруг вашего объекта. Мы учитываем все нюансы - от функциональности до экологической составляющей.</p>
+                    
+                    <div class="service-features">
+                        <h4>Что мы предлагаем:</h4>
+                        <ul>
+                            <li>Озеленение и ландшафтный дизайн</li>
+                            <li>Устройство газонов и цветников</li>
+                            <li>Установка малых архитектурных форм</li>
+                            <li>Создание зон отдыха и детских площадок</li>
+                            <li>Устройство систем полива и освещения</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="contacts.html" class="btn">Заказать услугу</a>
+                </div>
+            </div>
+            
+            <div class="service-detail-card">
+                <div class="service-detail-img paving"></div>
+                <div class="service-detail-content">
+                    <h3>Прокладка асфальта и плитки</h3>
+                    <p>Обеспечиваем качественное устройство дорожных покрытий, тротуаров и площадок с использованием современных материалов и технологий.</p>
+                    
+                    <div class="service-features">
+                        <h4>Что мы предлагаем:</h4>
+                        <ul>
+                            <li>Устройство асфальтовых покрытий</li>
+                            <li>Укладка тротуарной плитки</li>
+                            <li>Создание дорожек и площадок</li>
+                            <li>Ремонт и восстановление существующих покрытий</li>
+                            <li>Устройство бордюров и водостоков</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="contacts.html" class="btn">Заказать услугу</a>
+                </div>
+            </div>
+            
+            <div class="service-detail-card">
+                <div class="service-detail-img electrical"></div>
+                <div class="service-detail-content">
+                    <h3>Прокладка электрических кабелей</h3>
+                    <p>Выполняем полный комплекс электромонтажных работ от проектирования до пуско-наладочных работ. Гарантируем безопасность и надежность.</p>
+                    
+                    <div class="service-features">
+                        <h4>Что мы предлагаем:</h4>
+                        <ul>
+                            <li>Прокладка силовых и слаботочных кабелей</li>
+                            <li>Монтаж электрощитового оборудования</li>
+                            <li>Установка систем заземления и молниезащиты</li>
+                            <li>Подключение к электросетям</li>
+                            <li>Пуско-наладочные работы</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="contacts.html" class="btn">Заказать услугу</a>
+                </div>
+            </div>
+            
+            <div class="service-detail-card">
+                <div class="service-detail-img equipment"></div>
+                <div class="service-detail-content">
+                    <h3>Настройка оборудования объекта</h3>
+                    <p>Обеспечиваем корректную работу всех систем объекта после завершения строительных работ. Проводим обучение персонала.</p>
+                    
+                    <div class="service-features">
+                        <h4>Что мы предлагаем:</h4>
+                        <ul>
+                            <li>Пуско-наладочные работы инженерных систем</li>
+                            <li>Настройка и запуск оборудования</li>
+                            <li>Тестирование систем в различных режимах</li>
+                            <li>Составление инструкций по эксплуатации</li>
+                            <li>Обучение персонала работе с оборудованием</li>
+                        </ul>
+                    </div>
+                    
+                    <a href="contacts.html" class="btn">Заказать услугу</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Готовы начать проект?</h2>
+            <p class="cta-description">Свяжитесь с нами для бесплатной консультации и расчета стоимости работ. Мы ответим на все ваши вопросы и предложим оптимальное решение.</p>
+            <a href="contacts.html" class="btn" style="background: white; color: var(--primary);">Связаться с нами</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>О компании</h3>
+                    <p>Курылыс Мастер - строительная компания с многолетним опытом работы. Мы специализируемся на монтажно-сварочных работах, благоустройстве территорий, прокладке асфальта и плитки, электромонтажных работах и настройке оборудования.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Наши услуги</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Монтажно-сварочные работы</a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Благоустройство территории</a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Прокладка асфальта и плитки</a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Прокладка электрических кабелей</a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Настройка оборудования объекта</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Полезные ссылки</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Главная</a></li>
+                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Услуги</a></li>
+                        <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Проекты</a></li>
+                        <li><a href="contacts.html"><i class="fas fa-chevron-right"></i> Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Контакты</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> г. Нур-Султан, ул. Строителей, 15</a></li>
+                        <li><a href="tel:+771721234567"><i class="fas fa-phone"></i> +7 (7172) 123-45-67</a></li>
+                        <li><a href="mailto:info@kurylys-master.kz"><i class="fas fa-envelope"></i> info@kurylys-master.kz</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Пн-Пт: 9:00 - 18:00</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 "Курылыс Мастер". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const burger = document.getElementById('burger');
+        const navMenu = document.getElementById('nav-menu');
+
+        burger.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+            burger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('#nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+                burger.classList.remove('active');
+            });
+        });
+
+        // Sticky Header
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
