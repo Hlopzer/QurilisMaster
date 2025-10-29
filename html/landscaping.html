@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Проекты | Курылыс Мастер</title>
+    <title>Благоустройство территории | Курылыс Мастер</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <link rel="stylesheet" href="css/landscaping.css">
+
     <style>
-        /* Общие стили (такие же как в services.html) */
+        /* Основные стили из главной страницы */
         :root {
             --primary: #2E7D32;
             --primary-light: #4CAF50;
@@ -95,7 +98,7 @@
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
         }
 
-        /* Header (такой же как в services.html) */
+        /* Header */
         header {
             position: fixed;
             top: 0;
@@ -182,11 +185,6 @@
             width: 100%;
         }
 
-        .header-actions {
-            display: flex;
-            align-items: center;
-        }
-
         .burger {
             display: none;
             cursor: pointer;
@@ -204,220 +202,165 @@
             transition: var(--transition);
         }
 
-        /* Page Hero (такой же как в services.html) */
-        .page-hero {
-            height: 60vh;
+        /* Hero Section для услуги */
+        .service-hero {
+            height: 70vh;
             display: flex;
             align-items: center;
             position: relative;
             overflow: hidden;
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80') no-repeat center center;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('../resources/landscaping.jpg') no-repeat center center;
             background-size: cover;
             color: white;
             padding-top: 80px;
-            text-align: center;
+            margin-bottom: 50px;
         }
 
-        .page-hero-content {
+        .service-hero-content {
             max-width: 800px;
-            margin: 0 auto;
         }
 
-        .page-hero-title {
+        .service-hero-title {
             font-size: 3rem;
             font-weight: 800;
             line-height: 1.2;
             margin-bottom: 20px;
         }
 
-        .page-hero-description {
+        .service-hero-description {
             font-size: 1.2rem;
+            margin-bottom: 30px;
             opacity: 0.9;
         }
 
-        /* Breadcrumbs (такой же как в services.html) */
-        .breadcrumbs {
-            padding: 20px 0;
+        /* Особенности услуги */
+        .service-features {
             background-color: var(--light-secondary);
         }
 
-        .breadcrumbs-container {
-            display: flex;
-            align-items: center;
-            font-size: 0.9rem;
-        }
-
-        .breadcrumbs a {
-            color: var(--text-light);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .breadcrumbs a:hover {
-            color: var(--primary);
-        }
-
-        .breadcrumbs span {
-            margin: 0 10px;
-            color: var(--text-light);
-        }
-
-        .breadcrumbs .current {
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        /* Projects Section */
-        .projects-section {
-            padding: 80px 0;
-            background-color: var(--light-secondary);
-        }
-
-        .projects-filter {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 50px;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 10px 20px;
-            background: white;
-            color: var(--text-dark);
-            border: 1px solid var(--light-secondary);
-            border-radius: 50px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        .projects-grid {
+        .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
 
-        .project-card {
+        .feature-item {
             background: white;
             border-radius: 10px;
-            overflow: hidden;
+            padding: 30px;
             box-shadow: var(--shadow);
             transition: var(--transition);
+            text-align: center;
         }
 
-        .project-card:hover {
+        .feature-item:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
         }
 
-        .project-img {
-            height: 250px;
-            background: var(--primary);
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Процесс работы */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
             position: relative;
         }
 
-        .project-img-1 {
-            background: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
-            background-size: cover;
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50px;
+            width: 4px;
+            background: var(--primary);
+            transform: translateX(-50%);
         }
 
-        .project-img-2 {
-            background: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
-            background-size: cover;
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            position: relative;
         }
 
-        .project-img-3 {
-            background: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
-            background-size: cover;
+        .step-number {
+            width: 100px;
+            height: 100px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            z-index: 2;
         }
 
-        .project-img-4 {
-            background: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
-            background-size: cover;
+        .step-content {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
         }
 
-        .project-img-5 {
-            background: url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
-            background-size: cover;
+        /* Элементы благоустройства */
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
         }
 
-        .project-img-6 {
-            background: url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center;
-            background-size: cover;
+        .element-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
         }
 
-        .project-overlay {
+        .element-card::before {
+            content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .project-card:hover .project-overlay {
-            opacity: 1;
-        }
-
-        .project-view {
-            padding: 12px 25px;
+            height: 5px;
             background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
         }
 
-        .project-view:hover {
-            background: var(--primary-dark);
-            transform: scale(1.05);
+        .element-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
         }
 
-        .project-content {
-            padding: 25px;
-        }
-
-        .project-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 10px;
-            color: var(--text-dark);
-        }
-
-        .project-card p {
-            color: var(--text-light);
+        .element-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
             margin-bottom: 15px;
         }
 
-        .project-meta {
-            display: flex;
-            justify-content: space-between;
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        /* Statistics Section */
-        .statistics {
-            padding: 80px 0;
+        /* Статистика */
+        .stats-section {
             background: var(--primary);
             color: white;
             text-align: center;
+            padding: 80px 0;
         }
 
-        .stats-container {
+        .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 40px;
@@ -428,7 +371,7 @@
         }
 
         .stat-number {
-            font-size: 3.5rem;
+            font-size: 3rem;
             font-weight: 800;
             margin-bottom: 10px;
         }
@@ -439,33 +382,124 @@
             opacity: 0.9;
         }
 
-        /* CTA Section */
-        .cta-section {
-            background: var(--light-secondary);
-            text-align: center;
-            padding: 80px 0;
+        /* Отзывы */
+        .testimonials {
+            background-color: var(--light-secondary);
         }
 
-        .cta-title {
-            font-size: 2.5rem;
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .testimonial-text {
+            font-style: italic;
             margin-bottom: 20px;
-            color: var(--text-dark);
+            position: relative;
+            padding-left: 20px;
         }
 
-        .cta-description {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
+        .testimonial-text::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -10px;
+            font-size: 3rem;
+            color: var(--primary-light);
+            opacity: 0.3;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
             color: var(--text-light);
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
+            font-size: 0.9rem;
         }
 
-        /* Footer (такой же как в services.html) */
+        /* FAQ */
+        .faq-section {
+            background-color: var(--light);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-answer {
+            background: white;
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
         footer {
             background: var(--dark);
             color: white;
             padding: 80px 0 30px;
+            margin-top: 100px;
         }
 
         .footer-container {
@@ -553,13 +587,18 @@
             opacity: 0.7;
         }
 
-        /* Responsive Styles */
-        @media (max-width: 1100px) {
-            .page-hero-title {
-                font-size: 2.5rem;
-            }
+        /* Анимации */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
         }
 
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Адаптивность */
         @media (max-width: 768px) {
             .container {
                 padding: 0 20px;
@@ -605,35 +644,22 @@
                 transform: rotate(45deg) translate(-5px, -6px);
             }
             
-            .page-hero-title {
-                font-size: 2rem;
-            }
-            
-            .page-hero-description {
-                font-size: 1rem;
+            .service-hero-title {
+                font-size: 2.5rem;
             }
             
             .section-title {
                 font-size: 2rem;
             }
             
-            .projects-grid {
-                grid-template-columns: 1fr;
+            .process-steps::before {
+                left: 30px;
             }
             
-            .footer-container {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .page-hero-title {
-                font-size: 1.8rem;
-            }
-            
-            .cta-title {
-                font-size: 2rem;
+            .step-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
             }
         }
     </style>
@@ -642,7 +668,7 @@
     <!-- Header -->
     <header id="header">
         <div class="container header-container">
-            <a href="index.html" class="logo">
+            <a href="../index.html" class="logo">
                 <div class="logo-icon">
                     <i class="fas fa-hard-hat"></i>
                 </div>
@@ -651,10 +677,10 @@
             
             <nav>
                 <ul id="nav-menu">
-                    <li><a href="index.html">Главная</a></li>
-                    <li><a href="services.html">Услуги</a></li>
-                    <li><a href="projects.html" class="active">Проекты</a></li>
-                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="../index.html">Главная</a></li>
+                    <li><a href="../index.html#services">Услуги</a></li>
+                    <li><a href="../index.html#projects">Проекты</a></li>
+                    <li><a href="../index.html#contact">Контакты</a></li>
                 </ul>
             </nav>
             
@@ -668,165 +694,234 @@
         </div>
     </header>
 
-    <!-- Page Hero -->
-    <section class="page-hero">
-        <div class="container">
-            <div class="page-hero-content">
-                <h1 class="page-hero-title">Наши проекты</h1>
-                <p class="page-hero-description">Реализованные объекты, которые демонстрируют наш профессионализм и качество работы</p>
-            </div>
+    <!-- Hero Section -->
+    <section class="service-hero">
+        <div class="container service-hero-content">
+            <h1 class="service-hero-title">Благоустройство территории</h1>
+            <p class="service-hero-description">Создаем гармоничное и функциональное пространство вокруг вашего объекта. От ландшафтного дизайна до установки малых архитектурных форм.</p>
+            <a href="#contact" class="btn pulse">Заказать услугу</a>
         </div>
     </section>
 
-    <!-- Breadcrumbs -->
-    <div class="breadcrumbs">
-        <div class="container breadcrumbs-container">
-            <a href="index.html">Главная</a>
-            <span>/</span>
-            <span class="current">Проекты</span>
-        </div>
-    </div>
-
-    <!-- Projects Section -->
-    <section class="projects-section">
+    <!-- Особенности услуги -->
+    <section class="service-features">
         <div class="container">
-            <div class="projects-filter">
-                <button class="filter-btn active">Все проекты</button>
-                <button class="filter-btn">Промышленные</button>
-                <button class="filter-btn">Инфраструктурные</button>
-                <button class="filter-btn">Благоустройство</button>
-            </div>
-            
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-img project-img-1">
-                        <div class="project-overlay">
-                            <button class="project-view">Посмотреть проект</button>
-                        </div>
+            <h2 class="section-title">Преимущества нашего подхода</h2>
+            <div class="features-grid">
+                <div class="feature-item" data-aos="fade-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
                     </div>
-                    <div class="project-content">
-                        <h3>Промышленный цех металлоконструкций</h3>
-                        <p>Полный цикл монтажно-сварочных работ для промышленного предприятия. Установка несущих конструкций и оборудования.</p>
-                        <div class="project-meta">
-                            <span><i class="far fa-calendar"></i> 2023 год</span>
-                            <span><i class="far fa-building"></i> 5000 м²</span>
-                        </div>
-                    </div>
+                    <h3>Экологичный подход</h3>
+                    <p>Используем экологически чистые материалы и растения, подходящие для местного климата</p>
                 </div>
-                
-                <div class="project-card">
-                    <div class="project-img project-img-2">
-                        <div class="project-overlay">
-                            <button class="project-view">Посмотреть проект</button>
-                        </div>
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-paint-roller"></i>
                     </div>
-                    <div class="project-content">
-                        <h3>Благоустройство городского парка</h3>
-                        <p>Комплексное благоустройство территории: укладка плитки, установка освещения, озеленение, создание зон отдыха.</p>
-                        <div class="project-meta">
-                            <span><i class="far fa-calendar"></i> 2022 год</span>
-                            <span><i class="far fa-building"></i> 2.5 га</span>
-                        </div>
-                    </div>
+                    <h3>Индивидуальный дизайн</h3>
+                    <p>Разрабатываем уникальные проекты, учитывающие особенности вашей территории и пожелания</p>
                 </div>
-                
-                <div class="project-card">
-                    <div class="project-img project-img-3">
-                        <div class="project-overlay">
-                            <button class="project-view">Посмотреть проект</button>
-                        </div>
+                <div class="feature-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
                     </div>
-                    <div class="project-content">
-                        <h3>Электроснабжение жилого комплекса</h3>
-                        <p>Прокладка кабельных линий, установка трансформаторной подстанции, настройка системы энергоснабжения.</p>
-                        <div class="project-meta">
-                            <span><i class="far fa-calendar"></i> 2023 год</span>
-                            <span><i class="far fa-building"></i> 24 этажа</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-img project-img-4">
-                        <div class="project-overlay">
-                            <button class="project-view">Посмотреть проект</button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Торговый центр "Mega Mall"</h3>
-                        <p>Крупнейший торговый центр в регионе с парковкой на 1000 автомобилей и развлекательной зоной.</p>
-                        <div class="project-meta">
-                            <span><i class="far fa-calendar"></i> 2022 год</span>
-                            <span><i class="far fa-building"></i> 3 этажа</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-img project-img-5">
-                        <div class="project-overlay">
-                            <button class="project-view">Посмотреть проект</button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Частный дом "Family Nest"</h3>
-                        <p>Просторный семейный дом с современным дизайном, большой террасой и landscaped садом.</p>
-                        <div class="project-meta">
-                            <span><i class="far fa-calendar"></i> 2023 год</span>
-                            <span><i class="far fa-building"></i> 2 этажа</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-img project-img-6">
-                        <div class="project-overlay">
-                            <button class="project-view">Посмотреть проект</button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Реконструкция административного здания</h3>
-                        <p>Полная реконструкция и модернизация офисного здания с сохранением исторического фасада.</p>
-                        <div class="project-meta">
-                            <span><i class="far fa-calendar"></i> 2022 год</span>
-                            <span><i class="far fa-building"></i> 5 этажей</span>
-                        </div>
-                    </div>
+                    <h3>Соблюдение сроков</h3>
+                    <p>Гарантируем выполнение работ в оговоренные сроки без потери качества</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Statistics Section -->
-    <section class="statistics">
-        <div class="container">
-            <div class="stats-container">
-                <div class="stat-item">
-                    <div class="stat-number" data-target="150">0</div>
-                    <div class="stat-text">Завершенных проектов</div>
+    <!-- Элементы благоустройства -->
+    <section class="container">
+        <h2 class="section-title">Элементы благоустройства</h2>
+        <div class="elements-grid">
+            <div class="element-card" data-aos="fade-up">
+                <div class="element-icon">
+                    <i class="fas fa-tree"></i>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="12">0</div>
+                <h3>Озеленение</h3>
+                <p>Посадка деревьев, кустарников, создание газонов и цветников</p>
+            </div>
+            <div class="element-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="element-icon">
+                    <i class="fas fa-road"></i>
+                </div>
+                <h3>Дорожки и площадки</h3>
+                <p>Устройство пешеходных дорожек и функциональных площадок</p>
+            </div>
+            <div class="element-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="element-icon">
+                    <i class="fas fa-tint"></i>
+                </div>
+                <h3>Системы полива</h3>
+                <p>Автоматические системы полива для поддержания растительности</p>
+            </div>
+            <div class="element-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="element-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Освещение</h3>
+                <p>Декоративное и функциональное освещение территории</p>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Процесс работы -->
+    <section class="container">
+        <h2 class="section-title">Процесс благоустройства</h2>
+        <div class="process-steps">
+            <div class="process-step" data-aos="fade-right">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Анализ территории</h3>
+                    <p>Изучаем особенности участка: рельеф, почву, существующую растительность, инсоляцию</p>
+                </div>
+            </div>
+            <div class="process-step" data-aos="fade-right" data-aos-delay="100">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Разработка концепции</h3>
+                    <p>Создаем эскизы и 3D-визуализацию будущего благоустройства с учетом ваших пожеланий</p>
+                </div>
+            </div>
+            <div class="process-step" data-aos="fade-right" data-aos-delay="200">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Подготовка территории</h3>
+                    <p>Проводим планировку, укрепление склонов, подготовку почвы для посадок</p>
+                </div>
+            </div>
+            <div class="process-step" data-aos="fade-right" data-aos-delay="300">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Реализация проекта</h3>
+                    <p>Выполняем озеленение, мощение, установку малых форм и систем освещения</p>
+                </div>
+            </div>
+            <div class="process-step" data-aos="fade-right" data-aos-delay="400">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Сдача объекта</h3>
+                    <p>Проводим финальную уборку, инструктаж по уходу и передаем объект заказчику</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item" data-aos="fade-up">
+                    <div class="stat-number" data-target="124">0</div>
+                    <div class="stat-text">Реализованных проектов</div>
+                </div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number" data-target="8">0</div>
                     <div class="stat-text">Лет опыта</div>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="50">0</div>
-                    <div class="stat-text">Профессионалов</div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number" data-target="40">0</div>
+                    <div class="stat-text">Специалистов</div>
                 </div>
-                <div class="stat-item">
-                    <div class="stat-number" data-target="98">0</div>
+                <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number" data-target="95">0</div>
                     <div class="stat-text">Довольных клиентов, %</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
+    <!-- Отзывы -->
+    <section class="testimonials">
         <div class="container">
-            <h2 class="cta-title">Хотите такой же качественный проект?</h2>
-            <p class="cta-description">Свяжитесь с нами для обсуждения вашего проекта. Мы предложим оптимальное решение и рассчитаем стоимость работ.</p>
-            <a href="contacts.html" class="btn">Обсудить проект</a>
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card" data-aos="fade-up">
+                    <div class="testimonial-text">
+                        Прекрасная работа по благоустройству территории вокруг нашего офиса. Создали уютную зону отдыха для сотрудников с зелеными насаждениями и удобными скамейками. Все выполнено качественно и в срок.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ШВ</div>
+                        <div class="author-info">
+                            <h4>Шарипов Всеволод</h4>
+                            <p>Директор компании</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-text">
+                        Заказывали благоустройство придомовой территории в новом жилом комплексе. Ребята из "Курылыс Мастер" выполнили работу на отлично: красивые дорожки, аккуратные газоны, детская площадка. Жители довольны!
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">КР</div>
+                        <div class="author-info">
+                            <h4>Кали Ролан</h4>
+                            <p>Председатель ТСЖ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-text">
+                        Преобразили территорию нашего кафе, создали уютную летнюю веранду с зелеными насаждениями и декоративным освещением. Клиенты отмечают приятную атмосферу. Будем сотрудничать и в дальнейшем.
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">АЗ</div>
+                        <div class="author-info">
+                            <h4>Арсен Зверховский</h4>
+                            <p>Владелец кафе</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Часто задаваемые вопросы</h2>
+            <div class="faq-container">
+                <div class="faq-item" data-aos="fade-up">
+                    <div class="faq-question">
+                        Сколько времени занимает процесс благоустройства территории?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Сроки зависят от площади территории и сложности работ. В среднем, процесс занимает от 2 до 8 недель. Точные сроки определяются после выезда специалиста на объект и составления детального плана работ.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-question">
+                        Предоставляете ли вы гарантию на выполненные работы?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, мы предоставляем гарантию на все виды работ сроком от 1 до 3 лет в зависимости от типа выполненных работ. На растения предоставляется гарантия приживаемости на один сезон.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-question">
+                        Можно ли заказать только часть работ по благоустройству?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Конечно! Мы выполняем как комплексное благоустройство, так и отдельные виды работ: озеленение, мощение, установку малых архитектурных форм, системы освещения или полива.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="faq-question">
+                        Нужно ли нам присутствовать во время работ?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ваше постоянное присутствие не требуется. Мы согласовываем все ключевые моменты на этапе проектирования, а в процессе работ предоставляем регулярные отчеты о ходе выполнения.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -847,29 +942,20 @@
                 <div class="footer-col">
                     <h3>Наши услуги</h3>
                     <ul class="footer-links">
-                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Монтажно-сварочные работы</a></li>
-                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Благоустройство территории</a></li>
-                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Прокладка асфальта и плитки</a></li>
-                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Прокладка электрических кабелей</a></li>
-                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Настройка оборудования объекта</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h3>Полезные ссылки</h3>
-                    <ul class="footer-links">
-                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Главная</a></li>
-                        <li><a href="services.html"><i class="fas fa-chevron-right"></i> Услуги</a></li>
-                        <li><a href="projects.html"><i class="fas fa-chevron-right"></i> Проекты</a></li>
-                        <li><a href="contacts.html"><i class="fas fa-chevron-right"></i> Контакты</a></li>
+                        <li><a href="welding.html"><i class="fas fa-chevron-right"></i> Монтажно-сварочные работы</a></li>
+                        <li><a href="landscaping.html"><i class="fas fa-chevron-right"></i> Благоустройство территории</a></li>
+                        <li><a href="paving.html"><i class="fas fa-chevron-right"></i> Прокладка асфальта и плитки</a></li>
+                        <li><a href="electrical.html"><i class="fas fa-chevron-right"></i> Прокладка электрических кабелей</a></li>
+                        <li><a href="equipment.html"><i class="fas fa-chevron-right"></i> Настройка оборудования объекта</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h3>Контакты</h3>
                     <ul class="footer-links">
-                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> г. Нур-Султан, ул. Строителей, 15</a></li>
-                        <li><a href="tel:+771721234567"><i class="fas fa-phone"></i> +7 (7172) 123-45-67</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> г. Алматы, ул. Байзакова 90</a></li>
+                        <li><a href="tel:+771721234567"><i class="fas fa-phone"></i> +7 (777) 030-72-88</a></li>
                         <li><a href="mailto:info@kurylys-master.kz"><i class="fas fa-envelope"></i> info@kurylys-master.kz</a></li>
-                        <li><a href="#"><i class="fas fa-clock"></i> Пн-Пт: 9:00 - 18:00</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Пн-Пт: 8:00 - 21:00</a></li>
                     </ul>
                 </div>
             </div>
@@ -879,8 +965,16 @@
         </div>
     </footer>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <script>
-        // Mobile Menu
+        // Инициализация AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Мобильное меню
         const burger = document.getElementById('burger');
         const navMenu = document.getElementById('nav-menu');
 
@@ -889,7 +983,7 @@
             burger.classList.toggle('active');
         });
 
-        // Close mobile menu when clicking on a link
+        // Закрытие мобильного меню при клике на ссылку
         const navLinks = document.querySelectorAll('#nav-menu a');
         navLinks.forEach(link => {
             link.addEventListener('click', function() {
@@ -898,32 +992,26 @@
             });
         });
 
-        // Sticky Header
-        const header = document.getElementById('header');
-        window.addEventListener('scroll', function() {
-            if (window.scrollY > 100) {
-                header.style.background = 'rgba(255, 255, 255, 0.98)';
-            } else {
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
-            }
-        });
-
-        // Projects Filter
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', function() {
-                // Remove active class from all buttons
-                filterBtns.forEach(b => b.classList.remove('active'));
-                // Add active class to clicked button
-                this.classList.add('active');
+        // FAQ аккордеон
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Закрываем все открытые вопросы
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                    }
+                });
                 
-                // Here you would typically filter the projects
-                // For demo purposes, we'll just log the filter
-                console.log('Filtering by:', this.textContent);
+                // Открываем/закрываем текущий вопрос
+                item.classList.toggle('active');
             });
         });
 
-        // Statistics Counter
+        // Анимированный счетчик статистики
         const statNumbers = document.querySelectorAll('.stat-number');
         let counted = false;
 
@@ -932,8 +1020,8 @@
             
             statNumbers.forEach(stat => {
                 const target = parseInt(stat.getAttribute('data-target'));
-                const duration = 2000; // 2 seconds
-                const step = target / (duration / 16); // 60fps
+                const duration = 2000;
+                const step = target / (duration / 16);
                 let current = 0;
                 
                 const timer = setInterval(() => {
@@ -949,8 +1037,8 @@
             counted = true;
         }
 
-        // Intersection Observer for statistics
-        const statsSection = document.querySelector('.statistics');
+        // Запуск счетчика при появлении в области видимости
+        const statsSection = document.querySelector('.stats-section');
         const statsObserver = new IntersectionObserver(function(entries) {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -960,6 +1048,29 @@
         }, { threshold: 0.5 });
 
         statsObserver.observe(statsSection);
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.getElementById('header').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
     </script>
+    <script src="java/landscaping.js"></script>
+
 </body>
 </html>
