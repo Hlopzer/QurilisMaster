@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Курылыс Мастер | Строительная компания</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
     <!-- Header -->
@@ -100,70 +103,101 @@
             </div>
         </div>
     </section>
+<body>
 
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
-        <div class="container">
-            <div class="projects-header">
-                <h2 class="section-title">Наши проекты</h2>
-                <div class="projects-filter">
-                    <button class="filter-btn active">Все</button>
-                    <button class="filter-btn">Промышленные</button>
-                    <button class="filter-btn">Инфраструктурные</button>
-                    <button class="filter-btn">Благоустройство</button>
+  <h5>Наши проекты по Казахстану</h5>
+  <div id="projects-map"></div>
+
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2 class="contact-title">Свяжитесь с нами</h2>
+                <p class="contact-desc">Готовы обсудить ваш проект? Оставьте заявку, и наш специалист свяжется с вами в ближайшее время для консультации.</p>
+                
+                <div class="contact-items">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Адрес</h3>
+                            <p>г. Алматы, ул. Байзакова 90</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Телефон</h3>
+                            <p>+7 (777) 030-72-88</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>info@kurylys-master.kz</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Режим работы</h3>
+                            <p>Пн-Пт: 8:00 - 21:00</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-img">
-                        <div class="project-overlay">
-                            <button class="project-view">Посмотреть проект</button>
-                        </div>
+            
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Ваше имя</label>
+                        <input type="text" id="name" class="form-control" placeholder="Введите ваше имя" required>
+                        <div class="error-message" id="nameError">Пожалуйста, введите ваше имя</div>
                     </div>
-                    <div class="project-content">
-                        <h3>Промышленный цех металлоконструкций</h3>
-                        <p>Полный цикл монтажно-сварочных работ для промышленного предприятия. Установка несущих конструкций и оборудования.</p>
-                        <div class="project-meta">
-                            <span><i class="far fa-calendar"></i> 2023 год</span>
-                            <span><i class="far fa-building"></i> 5000 м²</span>
-                        </div>
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Телефон</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Введите ваш телефон" required>
+                        <div class="error-message" id="phoneError">Пожалуйста, введите корректный номер телефона</div>
                     </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <div class="project-overlay">
-                            <button class="project-view">Посмотреть проект</button>
-                        </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" class="form-control" placeholder="Введите ваш email">
+                        <div class="error-message" id="emailError">Пожалуйста, введите корректный email</div>
                     </div>
-                    <div class="project-content">
-                        <h3>Благоустройство городского парка</h3>
-                        <p>Комплексное благоустройство территории: укладка плитки, установка освещения, озеленение, создание зон отдыха.</p>
-                        <div class="project-meta">
-                            <span><i class="far fa-calendar"></i> 2022 год</span>
-                            <span><i class="far fa-building"></i> 2.5 га</span>
-                        </div>
+                    <div class="form-group">
+                        <label for="service" class="form-label">Услуга</label>
+                        <select id="service" class="form-control">
+                            <option value="">Выберите услугу</option>
+                            <option value="welding">Монтажно-сварочные работы</option>
+                            <option value="landscaping">Благоустройство территории</option>
+                            <option value="paving">Прокладка асфальта и плитки</option>
+                            <option value="electrical">Прокладка электрических кабелей</option>
+                            <option value="equipment">Настройка оборудования объекта</option>
+                            <option value="other">Другое</option>
+                        </select>
+                        <div class="error-message" id="serviceError">Пожалуйста, выберите тип услуги</div>
                     </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-img">
-                        <div class="project-overlay">
-                            <button class="project-view">Посмотреть проект</button>
-                        </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">Сообщение</label>
+                        <textarea id="message" class="form-control" rows="5" placeholder="Опишите ваш проект или задайте вопрос"></textarea>
+                        <div class="error-message" id="messageError">Пожалуйста, введите ваше сообщение</div>
                     </div>
-                    <div class="project-content">
-                        <h3>Электроснабжение жилого комплекса</h3>
-                        <p>Прокладка кабельных линий, установка трансформаторной подстанции, настройка системы энергоснабжения.</p>
-                        <div class="project-meta">
-                            <span><i class="far fa-calendar"></i> 2023 год</span>
-                            <span><i class="far fa-building"></i> 24 этажа</span>
-                        </div>
-                    </div>
-                </div>
+                    <button type="submit" class="submit-btn">Отправить заявку</button>
+                    <div class="notification success" id="successNotification">Сообщение успешно отправлено!</div>
+                    <div class="notification error" id="errorNotification">Произошла ошибка при отправке сообщения.</div>
+                </form>
             </div>
         </div>
-    </section>
-
-    <!-- Statistics Section -->
+    </div>
+</section>
     <section class="statistics">
         <div class="container">
             <div class="stats-container">
@@ -176,7 +210,7 @@
                     <div class="stat-text">Лет опыта</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number" data-target="40">0</div>
+                    <div class="stat-number" data-target="24">0</div>
                     <div class="stat-text">Профессионалов</div>
                 </div>
                 <div class="stat-item">
