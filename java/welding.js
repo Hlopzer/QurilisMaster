@@ -14,7 +14,6 @@ burger.addEventListener('click', function() {
     burger.classList.toggle('active');
 });
 
-// Закрытие мобильного меню при клике на ссылку
 const navLinks = document.querySelectorAll('#nav-menu a');
 navLinks.forEach(link => {
     link.addEventListener('click', function() {

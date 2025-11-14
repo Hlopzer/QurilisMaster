@@ -46,7 +46,7 @@
             <div class="hero-content">
                 <div class="hero-badge">Строительная компания</div>
                 <h1 class="hero-title">Строим будущее <span>вместе с вами</span></h1>
-                <p class="hero-description">Мы предоставляем полный спектр строительных услуг от проектирования до сдачи объекта под ключ. Качество, надежность и соблюдение сроков - наши главные приоритеты.</p>
+                <p class="hero-description">Мы предоставляем полный спектр строительных услуг от проектирования до сдачи объекта под ключ. Качество, надежность, стиль и соблюдение сроков - наши главные приоритеты.</p>
                 <div class="hero-actions">
                     <a href="#projects" class="btn">Наши проекты</a>
                     <a href="#contact" class="btn btn-secondary">Обсудить проект</a>
@@ -104,8 +104,90 @@
         </div>
     </section>
 <body>
+<!-- Projects Section -->
+<section class="projects" id="projects">
+    <div class="container">
+        <h2 class="section-title">Наши проекты</h2>
+        <p class="section-subtitle">Реализованные объекты, которыми мы гордимся</p>
+        
+        <div class="projects-filter">
+            <button class="filter-btn active" data-filter="all">Все проекты</button>
+            <button class="filter-btn" data-filter="industrial">Промышленные</button>
+            <button class="filter-btn" data-filter="residential">Жилые</button>
+            <button class="filter-btn" data-filter="commercial">Коммерческие</button>
+        </div>
+        
+        <div class="projects-grid">
+            <!-- Проект 1 -->
+            <div class="project-card" data-category="commercial">
+                <div class="project-image">
+                    <img src="resources/pr1.png" alt="Промышленный цех">
+                </div>
+                <div class="project-content">
+                    <h3>Интерьер офиса IT компании 150 м2</h3>
+                    <div class="project-year">2023</div>
+                </div>
+            </div>
+            
+            <!-- Проект 2 -->
+            <div class="project-card" data-category="residential">
+                <div class="project-image">
+                    <img src="resources/pr2.png">
+                </div>
+                <div class="project-content">
+                    <h3>Интерьер мастер-спальни</h3>
+                    <div class="project-year">2023</div>
+                </div>
+            </div>
+            
+            <!-- Проект 3 -->
+            <div class="project-card" data-category="residential">
+                <div class="project-image">
+                    <img src="resources/pr3.png">
+                </div>
+                <div class="project-content">
+                    <h3>Дизайн-проект квартиры в ЖК “Наурыз” 200 м2"</h3>
+                    <div class="project-year">2022</div>
+                </div>
+            </div>
+            
+            <!-- Проект 4 -->
+            <div class="project-card" data-category="residential">
+                <div class="project-image">
+                    <img src="resources/pr4.png">
+                </div>
+                <div class="project-content">
+                    <h3>Интерьер кухни</h3>
+                    <div class="project-year">2023</div>
+                </div>
+            </div>
+            
+            <!-- Проект 5 -->
+            <div class="project-card" data-category="industrial">
+                <div class="project-image">
+                    <img src="resources/pr5.png">
+                </div>
+                <div class="project-content">
+                    <h3>Банный комплекс</h3>
+                    <div class="project-year">2022</div>
+                </div>
+            </div>
+            
+            <!-- Проект 6 -->
+            <div class="project-card" data-category="commercial">
+                <div class="project-image">
+                    <img src="resources/pr6.png">
+                </div>
+                <div class="project-content">
+                    <h3>Интерьер магазина ”Миска” в ТЦ Aport</h3>
+                    <div class="project-year">2022</div>
+                </div>
+        </div>
+    </div>
+</section>
+       
 
-  <h5>Наши проекты по Казахстану</h5>
+  <h5>Карта наших проектов по Казахстану</h5>
   <div id="projects-map"></div>
 
 <section class="contact" id="contact">

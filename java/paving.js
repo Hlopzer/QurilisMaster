@@ -99,7 +99,6 @@
             result.textContent = `Примерная стоимость: ${cost.toLocaleString()} тенге`;
             result.style.display = 'block';
             
-            // Анимация появления результата
             result.style.opacity = '0';
             result.style.transform = 'translateY(20px)';
             
