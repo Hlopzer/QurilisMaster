@@ -104,87 +104,201 @@
         </div>
     </section>
 <body>
-<!-- Projects Section -->
-<section class="projects" id="projects">
-    <div class="container">
-        <h2 class="section-title">Наши проекты</h2>
-        <p class="section-subtitle">Реализованные объекты, которыми мы гордимся</p>
-        
-        <div class="projects-filter">
-            <button class="filter-btn active" data-filter="all">Все проекты</button>
-            <button class="filter-btn" data-filter="industrial">Промышленные</button>
-            <button class="filter-btn" data-filter="residential">Жилые</button>
-            <button class="filter-btn" data-filter="commercial">Коммерческие</button>
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2 class="section-title">Наши проекты</h2>
+            <p class="section-subtitle">Реализованные объекты, которыми мы гордимся</p>
+            
+            <div class="projects-filter">
+                <button class="filter-btn active" data-filter="all">Все проекты</button>
+                <button class="filter-btn" data-filter="industrial">Промышленные</button>
+                <button class="filter-btn" data-filter="residential">Жилые</button>
+                <button class="filter-btn" data-filter="commercial">Коммерческие</button>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Проект 1 -->
+                <div class="project-card" data-category="commercial">
+                    <div class="project-carousel">
+                        <div class="carousel-container">
+                            <div class="carousel-track">
+                                <div class="carousel-slide active">
+                                    <img src="resources/pr1.png" alt="Интерьер офиса IT компании">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr1_2.png" alt="Офис IT компании - рабочая зона">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr1_3.png" alt="Офис IT компании - переговорная">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn carousel-prev">‹</button>
+                        <button class="carousel-btn carousel-next">›</button>
+                        <div class="carousel-dots">
+                            <span class="dot active" data-slide="0"></span>
+                            <span class="dot" data-slide="1"></span>
+                            <span class="dot" data-slide="2"></span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Интерьер офиса IT компании 150 м²</h3>
+                        <div class="project-year">2023</div>
+                    </div>
+                </div>
+                
+                <!-- Проект 2 -->
+                <div class="project-card" data-category="residential">
+                    <div class="project-carousel">
+                        <div class="carousel-container">
+                            <div class="carousel-track">
+                                <div class="carousel-slide active">
+                                    <img src="resources/pr2.png" alt="Интерьер мастер-спальни">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr2_2.png" alt="Мастер-спальня - гардеробная">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr2_3.png" alt="Мастер-спальня - ванная комната">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn carousel-prev">‹</button>
+                        <button class="carousel-btn carousel-next">›</button>
+                        <div class="carousel-dots">
+                            <span class="dot active" data-slide="0"></span>
+                            <span class="dot" data-slide="1"></span>
+                            <span class="dot" data-slide="2"></span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Интерьер квартиры</h3>
+                        <div class="project-year">2023</div>
+                    </div>
+                </div>
+                
+                <!-- Проект 3 -->
+                <div class="project-card" data-category="residential">
+                    <div class="project-carousel">
+                        <div class="carousel-container">
+                            <div class="carousel-track">
+                                <div class="carousel-slide active">
+                                    <img src="resources/pr3.png" alt="Дизайн-проект квартиры">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr3_2.png" alt="Квартира - гостиная">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr3_3.png" alt="Квартира - кухня">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn carousel-prev">‹</button>
+                        <button class="carousel-btn carousel-next">›</button>
+                        <div class="carousel-dots">
+                            <span class="dot active" data-slide="0"></span>
+                            <span class="dot" data-slide="1"></span>
+                            <span class="dot" data-slide="2"></span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Дизайн-проект квартиры в ЖК "Наурыз" 200 м²</h3>
+                        <div class="project-year">2022</div>
+                    </div>
+                </div>
+                
+                <!-- Проект 4 -->
+                <div class="project-card" data-category="residential">
+                    <div class="project-carousel">
+                        <div class="carousel-container">
+                            <div class="carousel-track">
+                                <div class="carousel-slide active">
+                                    <img src="resources/pr4.png" alt="Интерьер кухни">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr4_2.png" alt="Кухня - обеденная зона">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr4_3.png" alt="Кухня - рабочая зона">
+                                </div>
+                        </div>
+                        </div>
+                        <button class="carousel-btn carousel-prev">‹</button>
+                        <button class="carousel-btn carousel-next">›</button>
+                        <div class="carousel-dots">
+                            <span class="dot active" data-slide="0"></span>
+                            <span class="dot" data-slide="1"></span>
+                            <span class="dot" data-slide="2"></span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Интерьер кухни</h3>
+                        <div class="project-year">2023</div>
+                    </div>
+                </div>
+                
+                <!-- Проект 5 -->
+                <div class="project-card" data-category="industrial">
+                    <div class="project-carousel">
+                        <div class="carousel-container">
+                            <div class="carousel-track">
+                                <div class="carousel-slide active">
+                                    <img src="resources/pr5.png" alt="Банный комплекс">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr5_2.png" alt="Банный комплекс - сауна">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr5_3.png" alt="Банный комплекс - бассейн">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn carousel-prev">‹</button>
+                        <button class="carousel-btn carousel-next">›</button>
+                        <div class="carousel-dots">
+                            <span class="dot active" data-slide="0"></span>
+                            <span class="dot" data-slide="1"></span>
+                            <span class="dot" data-slide="2"></span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Банный комплекс</h3>
+                        <div class="project-year">2022</div>
+                    </div>
+                </div>
+                
+                <!-- Проект 6 -->
+                <div class="project-card" data-category="commercial">
+                    <div class="project-carousel">
+                        <div class="carousel-container">
+                            <div class="carousel-track">
+                                <div class="carousel-slide active">
+                                    <img src="resources/pr6.png" alt="Интерьер магазина">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr6_2.png" alt="Магазин - витрина">
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="resources/pr6_3.png" alt="Магазин - кассовая зона">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn carousel-prev">‹</button>
+                        <button class="carousel-btn carousel-next">›</button>
+                        <div class="carousel-dots">
+                            <span class="dot active" data-slide="0"></span>
+                            <span class="dot" data-slide="1"></span>
+                            <span class="dot" data-slide="2"></span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Интерьер магазина "Миска" в ТЦ Aport</h3>
+                        <div class="project-year">2022</div>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <div class="projects-grid">
-            <!-- Проект 1 -->
-            <div class="project-card" data-category="commercial">
-                <div class="project-image">
-                    <img src="resources/pr1.png" alt="Промышленный цех">
-                </div>
-                <div class="project-content">
-                    <h3>Интерьер офиса IT компании 150 м2</h3>
-                    <div class="project-year">2023</div>
-                </div>
-            </div>
-            
-            <!-- Проект 2 -->
-            <div class="project-card" data-category="residential">
-                <div class="project-image">
-                    <img src="resources/pr2.png">
-                </div>
-                <div class="project-content">
-                    <h3>Интерьер мастер-спальни</h3>
-                    <div class="project-year">2023</div>
-                </div>
-            </div>
-            
-            <!-- Проект 3 -->
-            <div class="project-card" data-category="residential">
-                <div class="project-image">
-                    <img src="resources/pr3.png">
-                </div>
-                <div class="project-content">
-                    <h3>Дизайн-проект квартиры в ЖК “Наурыз” 200 м2"</h3>
-                    <div class="project-year">2022</div>
-                </div>
-            </div>
-            
-            <!-- Проект 4 -->
-            <div class="project-card" data-category="residential">
-                <div class="project-image">
-                    <img src="resources/pr4.png">
-                </div>
-                <div class="project-content">
-                    <h3>Интерьер кухни</h3>
-                    <div class="project-year">2023</div>
-                </div>
-            </div>
-            
-            <!-- Проект 5 -->
-            <div class="project-card" data-category="industrial">
-                <div class="project-image">
-                    <img src="resources/pr5.png">
-                </div>
-                <div class="project-content">
-                    <h3>Банный комплекс</h3>
-                    <div class="project-year">2022</div>
-                </div>
-            </div>
-            
-            <!-- Проект 6 -->
-            <div class="project-card" data-category="commercial">
-                <div class="project-image">
-                    <img src="resources/pr6.png">
-                </div>
-                <div class="project-content">
-                    <h3>Интерьер магазина ”Миска” в ТЦ Aport</h3>
-                    <div class="project-year">2022</div>
-                </div>
-        </div>
-    </div>
-</section>
+    </section>
        
 
   <h5>Карта наших проектов по Казахстану</h5>
